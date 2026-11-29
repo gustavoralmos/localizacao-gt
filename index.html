@@ -19,11 +19,10 @@
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Cenário deitado (ideal para 16:9 / 1920x1080 no Moblin) */
     .scene {
       position: relative;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       background: linear-gradient(180deg, #1e6091 0%, #52b69a 48%, #f4a261 78%, #e76f51 100%);
       overflow: hidden;
     }
@@ -31,10 +30,10 @@
     /* Sol */
     .sun {
       position: absolute;
-      top: 11%;
-      right: 16%;
-      width: 130px;
-      height: 130px;
+      top: 10%;
+      right: 12%;
+      width: clamp(80px, 14vw, 135px);
+      height: clamp(80px, 14vw, 135px);
       border-radius: 50%;
       background: radial-gradient(circle, #fff3b0 25%, #ffb703 70%, rgba(255, 183, 3, 0) 100%);
       box-shadow: 0 0 60px rgba(255, 209, 102, 0.8);
@@ -45,7 +44,6 @@
       position: absolute;
       background: rgba(255, 255, 255, 0.85);
       border-radius: 999px;
-      filter: blur(0.5px);
     }
 
     .cloud::before,
@@ -57,95 +55,44 @@
     }
 
     .cloud-1 {
-      width: 160px;
-      height: 44px;
+      width: 150px;
+      height: 42px;
       top: 14%;
       left: -180px;
       animation: moveCloud 28s linear infinite;
     }
-    .cloud-1::before { width: 70px; height: 70px; top: -32px; left: 22px; }
-    .cloud-1::after { width: 55px; height: 55px; top: -22px; left: 72px; }
+    .cloud-1::before { width: 66px; height: 66px; top: -30px; left: 20px; }
+    .cloud-1::after { width: 52px; height: 52px; top: -20px; left: 68px; }
 
     .cloud-2 {
-      width: 120px;
-      height: 34px;
+      width: 115px;
+      height: 32px;
       top: 24%;
       left: -150px;
-      transform: scale(0.85);
       animation: moveCloud 38s linear infinite;
       animation-delay: -12s;
     }
-    .cloud-2::before { width: 52px; height: 52px; top: -24px; left: 16px; }
-    .cloud-2::after { width: 42px; height: 42px; top: -16px; left: 54px; }
-
-    .cloud-3 {
-      width: 145px;
-      height: 40px;
-      top: 18%;
-      left: -170px;
-      transform: scale(0.92);
-      animation: moveCloud 33s linear infinite;
-      animation-delay: -22s;
-    }
-    .cloud-3::before { width: 62px; height: 62px; top: -28px; left: 20px; }
-    .cloud-3::after { width: 48px; height: 48px; top: -18px; left: 66px; }
+    .cloud-2::before { width: 48px; height: 48px; top: -22px; left: 15px; }
+    .cloud-2::after { width: 38px; height: 38px; top: -15px; left: 50px; }
 
     @keyframes moveCloud {
       0% { transform: translateX(0); }
-      100% { transform: translateX(calc(100vw + 250px)); }
+      100% { transform: translateX(calc(100vw + 260px)); }
     }
 
-    /* Montanhas ao fundo */
-    .mountains {
-      position: absolute;
-      bottom: 24%;
-      width: 100%;
-      height: 28%;
-      pointer-events: none;
-    }
-
-    .mountain {
-      position: absolute;
-      bottom: 0;
-      width: 0;
-      height: 0;
-      border-style: solid;
-    }
-
-    .m1 {
-      left: -5%;
-      border-width: 0 240px 180px 240px;
-      border-color: transparent transparent #264653 transparent;
-    }
-    .m2 {
-      left: 22%;
-      border-width: 0 320px 230px 320px;
-      border-color: transparent transparent #1d3557 transparent;
-    }
-    .m3 {
-      right: 12%;
-      border-width: 0 280px 200px 280px;
-      border-color: transparent transparent #2a4d69 transparent;
-    }
-    .m4 {
-      right: -8%;
-      border-width: 0 250px 165px 250px;
-      border-color: transparent transparent #264653 transparent;
-    }
-
-    /* Colinas */
+    /* Montanhas e colinas */
     .hills {
       position: absolute;
       bottom: 22%;
-      width: 120%;
-      left: -10%;
-      height: 110px;
+      width: 130%;
+      left: -15%;
+      height: 120px;
       background: #2b9348;
-      border-radius: 50% 50% 0 0;
-      box-shadow: inset 0 12px 25px rgba(0,0,0,0.15);
+      border-radius: 55% 45% 0 0;
+      box-shadow: inset 0 12px 25px rgba(0, 0, 0, 0.15);
     }
 
-    /* Estrada (A2) */
+    /* Estrada */
     .road {
       position: absolute;
       bottom: 0;
@@ -155,7 +102,6 @@
       border-top: 6px solid #8d99ae;
     }
 
-    /* Faixas da estrada animadas */
     .road-lines {
       position: absolute;
       top: 50%;
@@ -178,142 +124,173 @@
       100% { transform: translate(-140px, -50%); }
     }
 
-    /* Carro em movimento */
-    .car-wrapper {
+    /* Ônibus em movimento */
+    .bus-wrapper {
       position: absolute;
       bottom: 13%;
       left: 50%;
       transform: translateX(-50%);
-      animation: carBounce 0.45s ease-in-out infinite alternate;
+      animation: busBounce 0.5s ease-in-out infinite alternate;
       z-index: 10;
     }
 
-    @keyframes carBounce {
+    @keyframes busBounce {
       0% { transform: translateX(-50%) translateY(0px); }
-      100% { transform: translateX(-50%) translateY(-4px); }
+      100% { transform: translateX(-50%) translateY(-3px); }
     }
 
-    .car {
+    .bus {
       position: relative;
-      width: 210px;
-      height: 68px;
+      width: 280px;
+      height: 102px;
     }
 
-    /* Teto do carro */
-    .car-top {
+    .bus-body {
       position: absolute;
       top: 0;
-      left: 38px;
-      width: 115px;
-      height: 36px;
-      background: #ef233c;
-      border-radius: 26px 34px 0 0;
-    }
-
-    /* Janelas */
-    .window-back {
-      position: absolute;
-      top: 6px;
-      left: 12px;
-      width: 40px;
-      height: 24px;
-      background: #caf0f8;
-      border-radius: 16px 4px 2px 2px;
-    }
-
-    .window-front {
-      position: absolute;
-      top: 6px;
-      right: 12px;
-      width: 46px;
-      height: 24px;
-      background: #caf0f8;
-      border-radius: 4px 22px 2px 2px;
-    }
-
-    /* Corpo do carro */
-    .car-body {
-      position: absolute;
-      bottom: 12px;
       left: 0;
-      width: 210px;
-      height: 34px;
-      background: #d90429;
-      border-radius: 16px 26px 10px 10px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      width: 280px;
+      height: 84px;
+      background: #f8f9fa;
+      border-radius: 18px 24px 10px 10px;
+      border: 3px solid #1d3557;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
     }
 
-    /* Farol dianteiro */
-    .headlight {
+    /* Faixa colorida no ônibus */
+    .bus-stripe {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background: #e63946;
+    }
+
+    .bus-stripe-sub {
+      position: absolute;
+      top: 58px;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: #ffb703;
+    }
+
+    /* Letreiro superior do ônibus */
+    .bus-sign {
+      position: absolute;
+      top: 8px;
+      right: 14px;
+      background: #111827;
+      color: #53fc18;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Janelas dos passageiros */
+    .bus-windows {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .bus-window {
+      width: 28px;
+      height: 24px;
+      background: #90e0ef;
+      border: 2px solid #1d3557;
+      border-radius: 5px;
+    }
+
+    /* Para-brisa dianteiro */
+    .bus-windshield {
+      position: absolute;
+      top: 22px;
+      right: 10px;
+      width: 34px;
+      height: 32px;
+      background: #caf0f8;
+      border: 2px solid #1d3557;
+      border-radius: 4px 14px 4px 4px;
+    }
+
+    /* Farol e lanterna */
+    .bus-headlight {
       position: absolute;
       right: 4px;
-      top: 8px;
-      width: 12px;
-      height: 10px;
+      bottom: 8px;
+      width: 11px;
+      height: 9px;
       background: #fff3b0;
-      border-radius: 4px;
-      box-shadow: 18px 0 35px 12px rgba(255, 243, 176, 0.75);
+      border-radius: 3px;
+      box-shadow: 16px 0 30px 10px rgba(255, 243, 176, 0.75);
     }
 
-    /* Lanterna traseira */
-    .taillight {
+    .bus-taillight {
       position: absolute;
-      left: 3px;
-      top: 8px;
+      left: 4px;
+      bottom: 8px;
       width: 8px;
-      height: 11px;
+      height: 10px;
       background: #ff4d6d;
       border-radius: 3px;
     }
 
-    /* Rodas */
+    /* Rodas do ônibus */
     .wheel {
       position: absolute;
       bottom: 0;
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       background: #111;
       border-radius: 50%;
       border: 4px solid #333;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: spinWheel 0.5s linear infinite;
+      animation: spinWheel 0.55s linear infinite;
     }
 
     .wheel::after {
       content: '';
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #adb5bd;
       border: 2px dashed #495057;
     }
 
-    .wheel-back { left: 28px; }
-    .wheel-front { right: 28px; }
+    .wheel-back { left: 36px; }
+    .wheel-front { right: 34px; }
 
     @keyframes spinWheel {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
 
-    /* Cartão de informações da viagem (Overlay superior) */
+    /* Cartão de informações */
     .hud {
       position: absolute;
-      top: 42px;
+      top: 5%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(13, 19, 31, 0.72);
+      width: min(90%, 480px);
+      background: rgba(13, 19, 31, 0.74);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 20px;
-      padding: 22px 38px;
+      padding: 20px 26px;
       text-align: center;
       color: #ffffff;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      min-width: 460px;
       z-index: 20;
     }
 
@@ -322,31 +299,30 @@
       background: rgba(83, 252, 24, 0.18);
       color: #53fc18;
       border: 1px solid rgba(83, 252, 24, 0.45);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .title {
-      font-size: 28px;
+      font-size: clamp(20px, 4vw, 28px);
       font-weight: 800;
-      letter-spacing: 0.5px;
       margin-bottom: 6px;
     }
 
     .route {
-      font-size: 18px;
+      font-size: clamp(15px, 3vw, 18px);
       color: #e2e8f0;
       font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .route span.city {
@@ -354,7 +330,6 @@
       font-weight: 700;
     }
 
-    /* Barra de progresso da viagem */
     .progress-container {
       width: 100%;
       height: 8px;
@@ -364,7 +339,7 @@
     }
 
     .progress-bar {
-      width: 45%;
+      width: 50%;
       height: 100%;
       background: linear-gradient(90deg, #ffb703, #53fc18);
       border-radius: 999px;
@@ -383,14 +358,6 @@
 
     <div class="cloud cloud-1"></div>
     <div class="cloud cloud-2"></div>
-    <div class="cloud cloud-3"></div>
-
-    <div class="mountains">
-      <div class="mountain m1"></div>
-      <div class="mountain m2"></div>
-      <div class="mountain m3"></div>
-      <div class="mountain m4"></div>
-    </div>
 
     <div class="hills"></div>
 
@@ -411,15 +378,21 @@
       <div class="road-lines"></div>
     </div>
 
-    <div class="car-wrapper">
-      <div class="car">
-        <div class="car-top">
-          <div class="window-back"></div>
-          <div class="window-front"></div>
-        </div>
-        <div class="car-body">
-          <div class="taillight"></div>
-          <div class="headlight"></div>
+    <div class="bus-wrapper">
+      <div class="bus">
+        <div class="bus-body">
+          <div class="bus-windows">
+            <div class="bus-window"></div>
+            <div class="bus-window"></div>
+            <div class="bus-window"></div>
+            <div class="bus-window"></div>
+          </div>
+          <div class="bus-sign">LISBOA</div>
+          <div class="bus-windshield"></div>
+          <div class="bus-stripe"></div>
+          <div class="bus-stripe-sub"></div>
+          <div class="bus-taillight"></div>
+          <div class="bus-headlight"></div>
         </div>
         <div class="wheel wheel-back"></div>
         <div class="wheel wheel-front"></div>
