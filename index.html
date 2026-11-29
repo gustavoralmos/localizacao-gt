@@ -1,79 +1,72 @@
-<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cenário de Espera - Albufeira para Lisboa</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="scene" id="scene">
-    <!-- Céu e Sol -->
-    <div class="sun"></div>
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-    <div class="cloud cloud-3"></div>
+// Atualiza relógio local (fuso de Lisboa / horário do dispositivo)
+function updateClock() {
+  const clockEl = document.getElementById('clock');
+  const now = new Date();
+  clockEl.textContent = now.toLocaleTimeString('pt-PT', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
 
-    <!-- Colinas ao fundo (Alentejo / Costa) -->
-    <div class="hills-back"></div>
-    <div class="hills-front"></div>
+setInterval(updateClock, 1000);
+updateClock();
 
-    <!-- Árvores passando em parallax -->
-    <div class="trees-layer" id="treesLayer"></div>
+// Cria árvores passando no cenário
+const treesLayer = document.getElementById('treesLayer');
+const treeConfigs = [
+  { duration: 6.5, delay: 0, scale: 0.85 },
+  { duration: 7.5, delay: -2.2, scale: 1.05 },
+  { duration: 6.0, delay: -4.1, scale: 0.75 },
+  { duration: 8.2, delay: -5.5, scale: 1.1 },
+  { duration: 7.0, delay: -1.3, scale: 0.9 }
+];
 
-    <!-- Estrada e faixas -->
-    <div class="road">
-      <div class="road-edge-top"></div>
-      <div class="lane-lines"></div>
-      <div class="road-edge-bottom"></div>
+treeConfigs.forEach((cfg) => {
+  const tree = document.createElement('div');
+  tree.className = 'tree';
+  tree.style.animationDuration = `${cfg.duration}s`;
+  tree.style.animationDelay = `${cfg.delay}s`;
+  tree.style.transform = `scale(${cfg.scale})`;
 
-      <!-- Carro na estrada -->
-      <div class="car-wrapper">
-        <div class="car">
-          <div class="car-roof"></div>
-          <div class="car-window"></div>
-          <div class="car-body"></div>
-          <div class="headlight"></div>
-          <div class="wheel wheel-front"></div>
-          <div class="wheel wheel-back"></div>
-        </div>
-      </div>
-    </div>
+  const crown = document.createElement('div');
+  crown.className = 'crown';
 
-    <!-- HUD / Painel de Viagem para Live -->
-    <div class="overlay-top">
-      <div class="badge-live">● EM ESPERA</div>
-      <div class="clock" id="clock">--:--</div>
-    </div>
+  const trunk = document.createElement('div');
+  trunk.className = 'trunk';
 
-    <div class="center-card">
-      <p class="subtitle">ROADTRIP PORTUGAL</p>
-      <h1>ALBUFEIRA ➔ LISBOA</h1>
-      <p class="status-text" id="statusText">A live volta em instantes...</p>
+  tree.appendChild(crown);
+  tree.appendChild(trunk);
+  treesLayer.appendChild(tree);
+});
 
-      <!-- Barra de progresso da rota -->
-      <div class="route-box">
-        <div class="route-labels">
-          <span>📍 Albufeira</span>
-          <span id="progressPercent">35%</span>
-          <span>Lisboa 🏁</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-          <div class="progress-pin" id="progressPin">🚗</div>
-        </div>
-        <div class="route-meta">
-          <span>~255 km pela A2</span>
-          <span id="etaText">~2h 30m</span>
-        </div>
-      </div>
-    </div>
+// Simulação de progresso da viagem Albufeira -> Lisboa (ajuste o valor inicial se quiser)
+let progress = 35; // em % (0 a 100)
+const totalKm = 255;
+const totalMinutes = 150; // ~2h30
 
-    <div class="overlay-footer">
-      <span>PEGUE A PIPOCA • JÁ ESTAMOS NA ESTRADA</span>
-    </div>
-  </div>
+const progressFill = document.getElementById('progressFill');
+const progressPin = document.getElementById('progressPin');
+const progressPercent = document.getElementById('progressPercent');
+const etaText = document.getElementById('etaText');
 
-  <script src="script.js"></script>
-</body>
-</html>
+function renderProgress() {
+  const clamped = Math.max(0, Math.min(100, progress));
+  progressFill.style.width = `${clamped}%`;
+  progressPin.style.left = `${clamped}%`;
+  progressPercent.textContent = `${Math.round(clamped)}%`;
+
+  const remainingMinutes = Math.max(0, Math.round(totalMinutes * (1 - clamped / 100)));
+  const hours = Math.floor(remainingMinutes / 60);
+  const mins = remainingMinutes % 60;
+  etaText.textContent = hours > 0 ? `~${hours}h ${mins}m` : `~${mins}m`;
+}
+
+renderProgress();
+
+// Avança suavemente a barra durante a espera
+setInterval(() => {
+  if (progress < 98) {
+    progress += 0.5;
+    renderProgress();
+  }
+}, 5000);
