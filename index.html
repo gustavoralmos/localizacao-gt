@@ -3,401 +3,315 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cenário de Espera - Albufeira para Lisboa</title>
+  <title>Lisboa — Live Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
   <style>
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     html, body {
       width: 100%;
       height: 100%;
+      background: transparent !important;
       overflow: hidden;
-      background: #0d131f;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .scene {
-      position: relative;
+    .wrapper {
       width: 100%;
       height: 100%;
-      background: linear-gradient(180deg, #1e6091 0%, #52b69a 48%, #f4a261 78%, #e76f51 100%);
-      overflow: hidden;
-    }
-
-    /* Sol */
-    .sun {
-      position: absolute;
-      top: 10%;
-      right: 12%;
-      width: clamp(80px, 14vw, 135px);
-      height: clamp(80px, 14vw, 135px);
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff3b0 25%, #ffb703 70%, rgba(255, 183, 3, 0) 100%);
-      box-shadow: 0 0 60px rgba(255, 209, 102, 0.8);
-    }
-
-    /* Nuvens */
-    .cloud {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 999px;
-    }
-
-    .cloud::before,
-    .cloud::after {
-      content: '';
-      position: absolute;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 50%;
-    }
-
-    .cloud-1 {
-      width: 150px;
-      height: 42px;
-      top: 14%;
-      left: -180px;
-      animation: moveCloud 28s linear infinite;
-    }
-    .cloud-1::before { width: 66px; height: 66px; top: -30px; left: 20px; }
-    .cloud-1::after { width: 52px; height: 52px; top: -20px; left: 68px; }
-
-    .cloud-2 {
-      width: 115px;
-      height: 32px;
-      top: 24%;
-      left: -150px;
-      animation: moveCloud 38s linear infinite;
-      animation-delay: -12s;
-    }
-    .cloud-2::before { width: 48px; height: 48px; top: -22px; left: 15px; }
-    .cloud-2::after { width: 38px; height: 38px; top: -15px; left: 50px; }
-
-    @keyframes moveCloud {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(calc(100vw + 260px)); }
-    }
-
-    /* Montanhas e colinas */
-    .hills {
-      position: absolute;
-      bottom: 22%;
-      width: 130%;
-      left: -15%;
-      height: 120px;
-      background: #2b9348;
-      border-radius: 55% 45% 0 0;
-      box-shadow: inset 0 12px 25px rgba(0, 0, 0, 0.15);
-    }
-
-    /* Estrada */
-    .road {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      height: 24%;
-      background: #2b2d42;
-      border-top: 6px solid #8d99ae;
-    }
-
-    .road-lines {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 200%;
-      height: 8px;
-      transform: translateY(-50%);
-      background: repeating-linear-gradient(
-        90deg,
-        #f8f9fa 0px,
-        #f8f9fa 70px,
-        transparent 70px,
-        transparent 140px
-      );
-      animation: roadMove 1.4s linear infinite;
-    }
-
-    @keyframes roadMove {
-      0% { transform: translate(0, -50%); }
-      100% { transform: translate(-140px, -50%); }
-    }
-
-    /* Ônibus em movimento */
-    .bus-wrapper {
-      position: absolute;
-      bottom: 13%;
-      left: 50%;
-      transform: translateX(-50%);
-      animation: busBounce 0.5s ease-in-out infinite alternate;
-      z-index: 10;
-    }
-
-    @keyframes busBounce {
-      0% { transform: translateX(-50%) translateY(0px); }
-      100% { transform: translateX(-50%) translateY(-3px); }
-    }
-
-    .bus {
-      position: relative;
-      width: 280px;
-      height: 102px;
-    }
-
-    .bus-body {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 280px;
-      height: 84px;
-      background: #f8f9fa;
-      border-radius: 18px 24px 10px 10px;
-      border: 3px solid #1d3557;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-    }
-
-    /* Faixa colorida no ônibus */
-    .bus-stripe {
-      position: absolute;
-      top: 44px;
-      left: 0;
-      width: 100%;
-      height: 14px;
-      background: #e63946;
-    }
-
-    .bus-stripe-sub {
-      position: absolute;
-      top: 58px;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: #ffb703;
-    }
-
-    /* Letreiro superior do ônibus */
-    .bus-sign {
-      position: absolute;
-      top: 8px;
-      right: 14px;
-      background: #111827;
-      color: #53fc18;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      padding: 3px 7px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    /* Janelas dos passageiros */
-    .bus-windows {
-      position: absolute;
-      top: 12px;
-      left: 16px;
       display: flex;
-      gap: 8px;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 32px;
     }
 
-    .bus-window {
-      width: 28px;
-      height: 24px;
-      background: #90e0ef;
-      border: 2px solid #1d3557;
-      border-radius: 5px;
+    /* Animação de entrada elegante */
+    @keyframes fadeSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.97);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
     }
 
-    /* Para-brisa dianteiro */
-    .bus-windshield {
-      position: absolute;
-      top: 22px;
-      right: 10px;
-      width: 34px;
-      height: 32px;
-      background: #caf0f8;
-      border: 2px solid #1d3557;
-      border-radius: 4px 14px 4px 4px;
+    /* Animação suave de flutuação para o ícone */
+    @keyframes floatIcon {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-4px) rotate(3deg);
+      }
     }
 
-    /* Farol e lanterna */
-    .bus-headlight {
-      position: absolute;
-      right: 4px;
-      bottom: 8px;
-      width: 11px;
-      height: 9px;
-      background: #fff3b0;
-      border-radius: 3px;
-      box-shadow: 16px 0 30px 10px rgba(255, 243, 176, 0.75);
+    /* Pulso do indicador ao vivo */
+    @keyframes pulseDot {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+      }
     }
 
-    .bus-taillight {
-      position: absolute;
-      left: 4px;
-      bottom: 8px;
-      width: 8px;
-      height: 10px;
-      background: #ff4d6d;
-      border-radius: 3px;
+    /* Brilho subtil nos números */
+    @keyframes subtleGlow {
+      0%, 100% {
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 255, 255, 0.15);
+      }
+      50% {
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 26px rgba(255, 255, 255, 0.35);
+      }
     }
 
-    /* Rodas do ônibus */
-    .wheel {
-      position: absolute;
-      bottom: 0;
-      width: 42px;
-      height: 42px;
-      background: #111;
-      border-radius: 50%;
-      border: 4px solid #333;
-      display: flex;
+    .widget {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      animation: spinWheel 0.55s linear infinite;
-    }
-
-    .wheel::after {
-      content: '';
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #adb5bd;
-      border: 2px dashed #495057;
-    }
-
-    .wheel-back { left: 36px; }
-    .wheel-front { right: 34px; }
-
-    @keyframes spinWheel {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    /* Cartão de informações */
-    .hud {
-      position: absolute;
-      top: 5%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(90%, 480px);
-      background: rgba(13, 19, 31, 0.74);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 20px;
-      padding: 20px 26px;
-      text-align: center;
+      gap: 18px;
       color: #ffffff;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      z-index: 20;
+      animation: fadeSlideIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      /* Garante leitura perfeita sobre qualquer fundo claro ou escuro */
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85));
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(83, 252, 24, 0.18);
-      color: #53fc18;
-      border: 1px solid rgba(83, 252, 24, 0.45);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .title {
-      font-size: clamp(20px, 4vw, 28px);
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .route {
-      font-size: clamp(15px, 3vw, 18px);
-      color: #e2e8f0;
-      font-weight: 500;
+    .icon-box {
+      font-size: 40px;
+      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: floatIcon 4s ease-in-out infinite;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .headline {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
     }
 
-    .route span.city {
-      color: #ffd166;
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulseDot 2s infinite;
+    }
+
+    .city {
       font-weight: 700;
+      color: #ffffff;
     }
 
-    .progress-container {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 999px;
-      overflow: hidden;
+    .sep {
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.45);
     }
 
-    .progress-bar {
-      width: 50%;
-      height: 100%;
-      background: linear-gradient(90deg, #ffb703, #53fc18);
-      border-radius: 999px;
-      animation: pulseProgress 3s ease-in-out infinite alternate;
+    .temp {
+      font-weight: 800;
+      color: #ffffff;
+      animation: subtleGlow 4s ease-in-out infinite;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
-    @keyframes pulseProgress {
-      0% { width: 35%; }
-      100% { width: 78%; }
+    .sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 17px; /* Alinha com o texto "Lisboa" ignorando o ponto */
+    }
+
+    .condition {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Divisor vertical com gradiente */
+    .divider {
+      width: 1.5px;
+      height: 44px;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      margin: 0 2px;
+    }
+
+    .clock-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .clock {
+      font-size: 32px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #ffffff;
+      animation: subtleGlow 4s ease-in-out infinite;
+    }
+
+    .seconds {
+      font-size: 18px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      margin-left: 2px;
+    }
+
+    .date {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Classe para pulso rápido quando a temperatura atualiza */
+    .pop-update {
+      transform: scale(1.15);
     }
   </style>
 </head>
 <body>
-  <div class="scene">
-    <div class="sun"></div>
-
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-
-    <div class="hills"></div>
-
-    <div class="hud">
-      <div class="badge">● Já voltamos</div>
-      <div class="title">A caminho da próxima parada</div>
-      <div class="route">
-        <span class="city">Albufeira</span>
-        <span>➔</span>
-        <span class="city">Lisboa</span>
-      </div>
-      <div class="progress-container">
-        <div class="progress-bar"></div>
-      </div>
-    </div>
-
-    <div class="road">
-      <div class="road-lines"></div>
-    </div>
-
-    <div class="bus-wrapper">
-      <div class="bus">
-        <div class="bus-body">
-          <div class="bus-windows">
-            <div class="bus-window"></div>
-            <div class="bus-window"></div>
-            <div class="bus-window"></div>
-            <div class="bus-window"></div>
-          </div>
-          <div class="bus-sign">LISBOA</div>
-          <div class="bus-windshield"></div>
-          <div class="bus-stripe"></div>
-          <div class="bus-stripe-sub"></div>
-          <div class="bus-taillight"></div>
-          <div class="bus-headlight"></div>
+  <div class="wrapper">
+    <div class="widget">
+      <div class="icon-box" id="weather-icon">⛅</div>
+      
+      <div class="info">
+        <div class="headline">
+          <span class="live-dot"></span>
+          <span class="city">Lisboa</span>
+          <span class="sep">|</span>
+          <span class="temp" id="temp">--°C</span>
         </div>
-        <div class="wheel wheel-back"></div>
-        <div class="wheel wheel-front"></div>
+        <div class="sub-row">
+          <span class="condition" id="condition">a sincronizar...</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="clock-box">
+        <div class="clock">
+          <span id="hm">--:--</span><span class="seconds" id="sec">--</span>
+        </div>
+        <div class="date" id="date">---</div>
       </div>
     </div>
   </div>
+
+  <script>
+    const LAT = 38.7223;
+    const LON = -9.1393;
+    const TIMEZONE = "Europe/Lisbon";
+    let lastTemp = null;
+
+    function updateClock() {
+      const now = new Date();
+
+      const parts = new Intl.DateTimeFormat("pt-PT", {
+        timeZone: TIMEZONE,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+
+      const hour = parts.find(p => p.type === "hour").value;
+      const minute = parts.find(p => p.type === "minute").value;
+      const second = parts.find(p => p.type === "second").value;
+
+      const dateStr = new Intl.DateTimeFormat("pt-PT", {
+        timeZone: TIMEZONE,
+        weekday: "short",
+        day: "2-digit",
+        month: "short"
+      }).format(now);
+
+      document.getElementById("hm").textContent = `${hour}:${minute}`;
+      document.getElementById("sec").textContent = `:${second}`;
+      document.getElementById("date").textContent = dateStr.replace(/\./g, "");
+    }
+
+    function mapWeatherCode(code) {
+      if (code === 0) return { icon: "☀️", text: "Céu limpo" };
+      if ([1, 2].includes(code)) return { icon: "⛅", text: "Pouco nublado" };
+      if (code === 3) return { icon: "☁️", text: "Nublado" };
+      if ([45, 48].includes(code)) return { icon: "🌫️", text: "Nevoeiro" };
+      if ([51, 53, 55, 56, 57].includes(code)) return { icon: "🌦️", text: "Chuvisco" };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { icon: "🌧️", text: "Chuva" };
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: "❄️", text: "Neve" };
+      if ([95, 96, 99].includes(code)) return { icon: "⛈️", text: "Trovoada" };
+      return { icon: "🌡️", text: "Tempo atual" };
+    }
+
+    async function updateWeather() {
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&timezone=${encodeURIComponent(TIMEZONE)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Falha ao obter clima");
+
+        const data = await res.json();
+        const current = data.current;
+        const tempRounded = Math.round(current.temperature_2m);
+        const info = mapWeatherCode(current.weather_code);
+
+        const tempEl = document.getElementById("temp");
+        tempEl.textContent = `${tempRounded}°C`;
+
+        // Faz uma micro-animação se a temperatura mudou
+        if (lastTemp !== null && lastTemp !== tempRounded) {
+          tempEl.classList.add("pop-update");
+          setTimeout(() => tempEl.classList.remove("pop-update"), 400);
+        }
+        lastTemp = tempRounded;
+
+        document.getElementById("condition").textContent = info.text;
+        document.getElementById("weather-icon").textContent = info.icon;
+      } catch (err) {
+        document.getElementById("condition").textContent = "Lisboa • Portugal";
+      }
+    }
+
+    updateClock();
+    updateWeather();
+    setInterval(updateClock, 1000);
+    setInterval(updateWeather, 5 * 60 * 1000); // Atualiza clima a cada 5 min
+  </script>
 </body>
 </html>
