@@ -1,317 +1,66 @@
-<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lisboa — Live Overlay</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: transparent !important;
-      overflow: hidden;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 
-    .wrapper {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: flex-start;
-      padding: 32px;
-    }
+.weather {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid transparent !important;
 
-    /* Animação de entrada elegante */
-    @keyframes fadeSlideIn {
-      0% {
-        opacity: 0;
-        transform: translateY(-15px) scale(0.97);
-        filter: blur(6px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
+  background:
+    linear-gradient(
+      135deg,
+      rgba(12,16,35,.70),
+      rgba(35,18,65,.48)
+    ) padding-box,
+    conic-gradient(
+      from var(--angle),
+      transparent 0deg,
+      transparent 250deg,
+      #00d9ff 285deg,
+      #ffffff 300deg,
+      #a855ff 320deg,
+      transparent 360deg
+    ) border-box;
 
-    /* Animação suave de flutuação para o ícone */
-    @keyframes floatIcon {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-4px) rotate(3deg);
-      }
-    }
+  animation: borderMove 3s linear infinite;
 
-    /* Pulso do indicador ao vivo */
-    @keyframes pulseDot {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-      }
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
-      }
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-      }
-    }
+  box-shadow:
+    0 0 12px rgba(0,217,255,.25),
+    0 0 25px rgba(168,85,255,.20);
+}
 
-    /* Brilho subtil nos números */
-    @keyframes subtleGlow {
-      0%, 100% {
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 255, 255, 0.15);
-      }
-      50% {
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 26px rgba(255, 255, 255, 0.35);
-      }
-    }
+.weather::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0deg,
+    transparent 250deg,
+    #00d9ff 285deg,
+    #fff 300deg,
+    #a855ff 320deg,
+    transparent 360deg
+  );
 
-    .widget {
-      display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      color: #ffffff;
-      animation: fadeSlideIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      /* Garante leitura perfeita sobre qualquer fundo claro ou escuro */
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85));
-    }
+  filter: blur(9px);
+  opacity: .65;
+  z-index: -1;
+  pointer-events: none;
+  animation: borderMove 3s linear infinite;
+}
 
-    .icon-box {
-      font-size: 40px;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: floatIcon 4s ease-in-out infinite;
-    }
+@keyframes borderMove {
+  from { --angle: 0deg; }
+  to { --angle: 360deg; }
+}
 
-    .info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .headline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 30px;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      background-color: #ffffff;
-      border-radius: 50%;
-      display: inline-block;
-      animation: pulseDot 2s infinite;
-    }
-
-    .city {
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .sep {
-      font-weight: 300;
-      color: rgba(255, 255, 255, 0.45);
-    }
-
-    .temp {
-      font-weight: 800;
-      color: #ffffff;
-      animation: subtleGlow 4s ease-in-out infinite;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-
-    .sub-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding-left: 17px; /* Alinha com o texto "Lisboa" ignorando o ponto */
-    }
-
-    .condition {
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    /* Divisor vertical com gradiente */
-    .divider {
-      width: 1.5px;
-      height: 44px;
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.45) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      margin: 0 2px;
-    }
-
-    .clock-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-    }
-
-    .clock {
-      font-size: 32px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      color: #ffffff;
-      animation: subtleGlow 4s ease-in-out infinite;
-    }
-
-    .seconds {
-      font-size: 18px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.7);
-      margin-left: 2px;
-    }
-
-    .date {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    /* Classe para pulso rápido quando a temperatura atualiza */
-    .pop-update {
-      transform: scale(1.15);
-    }
-  </style>
-</head>
-<body>
-  <div class="wrapper">
-    <div class="widget">
-      <div class="icon-box" id="weather-icon">⛅</div>
-      
-      <div class="info">
-        <div class="headline">
-          <span class="live-dot"></span>
-          <span class="city">Lisboa</span>
-          <span class="sep">|</span>
-          <span class="temp" id="temp">--°C</span>
-        </div>
-        <div class="sub-row">
-          <span class="condition" id="condition">a sincronizar...</span>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="clock-box">
-        <div class="clock">
-          <span id="hm">--:--</span><span class="seconds" id="sec">--</span>
-        </div>
-        <div class="date" id="date">---</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const LAT = 38.7223;
-    const LON = -9.1393;
-    const TIMEZONE = "Europe/Lisbon";
-    let lastTemp = null;
-
-    function updateClock() {
-      const now = new Date();
-
-      const parts = new Intl.DateTimeFormat("pt-PT", {
-        timeZone: TIMEZONE,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).formatToParts(now);
-
-      const hour = parts.find(p => p.type === "hour").value;
-      const minute = parts.find(p => p.type === "minute").value;
-      const second = parts.find(p => p.type === "second").value;
-
-      const dateStr = new Intl.DateTimeFormat("pt-PT", {
-        timeZone: TIMEZONE,
-        weekday: "short",
-        day: "2-digit",
-        month: "short"
-      }).format(now);
-
-      document.getElementById("hm").textContent = `${hour}:${minute}`;
-      document.getElementById("sec").textContent = `:${second}`;
-      document.getElementById("date").textContent = dateStr.replace(/\./g, "");
-    }
-
-    function mapWeatherCode(code) {
-      if (code === 0) return { icon: "☀️", text: "Céu limpo" };
-      if ([1, 2].includes(code)) return { icon: "⛅", text: "Pouco nublado" };
-      if (code === 3) return { icon: "☁️", text: "Nublado" };
-      if ([45, 48].includes(code)) return { icon: "🌫️", text: "Nevoeiro" };
-      if ([51, 53, 55, 56, 57].includes(code)) return { icon: "🌦️", text: "Chuvisco" };
-      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { icon: "🌧️", text: "Chuva" };
-      if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: "❄️", text: "Neve" };
-      if ([95, 96, 99].includes(code)) return { icon: "⛈️", text: "Trovoada" };
-      return { icon: "🌡️", text: "Tempo atual" };
-    }
-
-    async function updateWeather() {
-      try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&timezone=${encodeURIComponent(TIMEZONE)}`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("Falha ao obter clima");
-
-        const data = await res.json();
-        const current = data.current;
-        const tempRounded = Math.round(current.temperature_2m);
-        const info = mapWeatherCode(current.weather_code);
-
-        const tempEl = document.getElementById("temp");
-        tempEl.textContent = `${tempRounded}°C`;
-
-        // Faz uma micro-animação se a temperatura mudou
-        if (lastTemp !== null && lastTemp !== tempRounded) {
-          tempEl.classList.add("pop-update");
-          setTimeout(() => tempEl.classList.remove("pop-update"), 400);
-        }
-        lastTemp = tempRounded;
-
-        document.getElementById("condition").textContent = info.text;
-        document.getElementById("weather-icon").textContent = info.icon;
-      } catch (err) {
-        document.getElementById("condition").textContent = "Lisboa • Portugal";
-      }
-    }
-
-    updateClock();
-    updateWeather();
-    setInterval(updateClock, 1000);
-    setInterval(updateWeather, 5 * 60 * 1000); // Atualiza clima a cada 5 min
-  </script>
-</body>
-</html>
+.weather > * {
+  position: relative;
+  z-index: 1;
+}
