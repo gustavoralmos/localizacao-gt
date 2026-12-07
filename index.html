@@ -1,46 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget Madrid - Live Kick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.weather {
-  position: relative;
-  isolation: isolate;
-  border: 2px solid rgba(0, 200, 255, .35) !important;
-  overflow: hidden;
-  background: rgba(12, 16, 35, .55) !important;
-}
+    body {
+      background: transparent;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 24px;
+      font-family: 'Chakra Petch', sans-serif;
+    }
 
-/* Borda neon animada */
-.weather::before {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  z-index: -2;
-  background: conic-gradient(
-    transparent 0deg,
-    transparent 240deg,
-    #00d9ff 280deg,
-    #ffffff 300deg,
-    #a855ff 325deg,
-    transparent 360deg
-  );
-  animation: spinBorder 3s linear infinite;
-}
+    /* Container Principal com cortes chanfrados nas pontas */
+    .widget-wrapper {
+      position: relative;
+      width: 390px;
+      height: 118px;
+      padding: 3px;
+      background: rgba(83, 252, 24, 0.15);
+      clip-path: polygon(
+        18px 0%, 
+        calc(100% - 18px) 0%, 
+        100% 18px, 
+        100% calc(100% - 18px), 
+        calc(100% - 18px) 100%, 
+        18px 100%, 
+        0% calc(100% - 18px), 
+        0% 18px
+      );
+      filter: drop-shadow(0 0 12px rgba(83, 252, 24, 0.35));
+    }
 
-/* Interior transparente */
-.weather::after {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border-radius: 18px;
-  background: rgba(12, 16, 35, .88);
-  z-index: -1;
-}
+    /* Feixe de luz neon girando e cortando as bordas */
+    .border-runner {
+      position: absolute;
+      top: -150%;
+      left: -50%;
+      width: 200%;
+      height: 400%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 55deg,
+        #53FC18 85deg,
+        #ffffff 92deg,
+        #53FC18 100deg,
+        transparent 130deg,
+        transparent 235deg,
+        #53FC18 265deg,
+        #ffffff 272deg,
+        #53FC18 280deg,
+        transparent 310deg
+      );
+      animation: spinBorder 3.8s linear infinite;
+      z-index: 1;
+    }
 
-@keyframes spinBorder {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
+    /* Animação extra de "corte/glitch" nas laterais */
+    .slice-bar-top,
+    .slice-bar-bottom {
+      position: absolute;
+      height: 3px;
+      background: #53FC18;
+      box-shadow: 0 0 10px #53FC18, 0 0 20px #53FC18;
+      z-index: 4;
+    }
 
-.weather {
-  box-shadow:
-    0 0 12px rgba(0, 217, 255, .3),
-    0 0 25px rgba(168, 85, 255, .2);
-}
+    .slice-bar-top {
+      top: 0;
+      left: 25px;
+      width: 70px;
+      animation: sliceMoveTop 2.6s ease-in-out infinite alternate;
+    }
+
+    .slice-bar-bottom {
+      bottom: 0;
+      right: 25px;
+      width: 90px;
+      animation: sliceMoveBottom 2.2s ease-in-out infinite alternate;
+    }
+
+    /* Miolo escuro do widget */
+    .widget-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(11, 14, 17, 0.94) 0%, rgba(18, 24, 20, 0.92) 100%);
+      clip-path: polygon(
+        16px 0%, 
+        calc(100% - 16px) 0%, 
+        100% 16px, 
+        100% calc(100% - 16px), 
+        calc(100% - 16px) 100%, 
+        16px 100%, 
+        0% calc(100% - 16px), 
+        0% 16px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      color: #ffffff;
+    }
+
+    /* Linhas internas decorativas estilo HUD */
+    .hud-cut-left {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 36px;
+      background: #53FC18;
+      box-shadow: 0 0 8px #53FC18;
+      animation: pulseCut 1.5s infinite alternate;
+    }
+
+    .hud-cut-right {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 36px;
+      background: #53FC18;
+      box-shadow: 0 0 8px #53FC18;
+      animation: pulseCut 1.5s infinite alternate-reverse;
+    }
+
+    /* Bloco da esquerda: Local + Hora */
+    .left-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .city-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #53FC18;
+      margin-bottom: 2px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #53FC18;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #53FC18;
+      animation: blink 1.2s infinite;
+    }
+
+    .clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .clock span.seconds {
+      font-size: 18px;
+      color: #53FC18;
+      margin-left: 2px;
+    }
+
+    .date-text {
+      font-size: 12px;
+      color: #9ca3af;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Divisória diagonal */
+    .divider {
+      width: 2px;
+      height: 64px;
+      background: linear-gradient(to bottom, transparent, rgba(83, 252, 24, 0.6), transparent);
+      transform: rotate(14deg);
+      margin: 0 10px;
+    }
+
+    /* Bloco da direita: Clima */
+    .right-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      min-width: 105px;
+    }
+
+    .weather-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .weather-icon {
+      font-size: 26px;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+
+    .temp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .weather-desc {
+      font-size: 12px;
+      font-weight: 600;
+      color: #d1d5db;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    /* Keyframes das animações */
+    @keyframes spinBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes sliceMoveTop {
+      0% { left: 20px; width: 45px; opacity: 0.6; }
+      50% { width: 110px; opacity: 1; }
+      100% { left: calc(100% - 75px); width: 45px; opacity: 0.6; }
+    }
+
+    @keyframes sliceMoveBottom {
+      0% { right: 20px; width: 55px; opacity: 0.6; }
+      50% { width: 120px; opacity: 1; }
+      100% { right: calc(100% - 85px); width: 55px; opacity: 0.6; }
+    }
+
+    @keyframes pulseCut {
+      0% { height: 18px; opacity: 0.5; }
+      100% { height: 48px; opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="widget-wrapper">
+    <div class="border-runner"></div>
+    <div class="slice-bar-top"></div>
+    <div class="slice-bar-bottom"></div>
+
+    <div class="widget-inner">
+      <div class="hud-cut-left"></div>
+      <div class="hud-cut-right"></div>
+
+      <!-- Hora e Data de Madrid -->
+      <div class="left-section">
+        <div class="city-badge">
+          <span class="live-dot"></span>
+          <span>MADRID • ES</span>
+        </div>
+        <div class="clock" id="clock">
+          00:00<span class="seconds">:00</span>
+        </div>
+        <div class="date-text" id="date">CARREGANDO...</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Clima de Madrid -->
+      <div class="right-section">
+        <div class="weather-top">
+          <span class="weather-icon" id="weather-icon">⛅</span>
+          <span class="temp" id="temp">--°C</span>
+        </div>
+        <div class="weather-desc" id="weather-desc">BUSCANDO...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Atualização do Relógio de Madrid (Fuso Europe/Madrid)
+    function updateMadridTime() {
+      const now = new Date();
+
+      const timeFormatter = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'Europe/Madrid',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      const parts = timeFormatter.formatToParts(now);
+      const hour = parts.find(p => p.type === 'hour').value;
+      const minute = parts.find(p => p.type === 'minute').value;
+      const second = parts.find(p => p.type === 'second').value;
+
+      document.getElementById('clock').innerHTML = `${hour}:${minute}<span class="seconds">:${second}</span>`;
+
+      const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'Europe/Madrid',
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short'
+      });
+
+      const formattedDate = dateFormatter.format(now).replace('.', '');
+      document.getElementById('date').textContent = formattedDate;
+    }
+
+    // 2. Mapeamento dos códigos climáticos da Open-Meteo
+    function getWeatherInfo(code, isDay) {
+      const map = {
+        0:  { desc: 'Céu Limpo', icon: isDay ? '☀️' : '🌙' },
+        1:  { desc: 'Quase Limpo', icon: isDay ? '🌤️' : '🌙' },
+        2:  { desc: 'Parc. Nublado', icon: '⛅' },
+        3:  { desc: 'Nublado', icon: '☁️' },
+        45: { desc: 'Neblina', icon: '🌫️' },
+        48: { desc: 'Nevoeiro', icon: '🌫️' },
+        51: { desc: 'Garoa Leve', icon: '🌦️' },
+        53: { desc: 'Garoa', icon: '🌦️' },
+        55: { desc: 'Garoa Forte', icon: '🌧️' },
+        61: { desc: 'Chuva Leve', icon: '🌦️' },
+        63: { desc: 'Chuva', icon: '🌧️' },
+        65: { desc: 'Chuva Forte', icon: '⛈️' },
+        71: { desc: 'Neve Leve', icon: '🌨️' },
+        73: { desc: 'Neve', icon: '❄️' },
+        75: { desc: 'Neve Forte', icon: '❄️' },
+        80: { desc: 'Pancadas', icon: '🌦️' },
+        81: { desc: 'Chuva Forte', icon: '🌧️' },
+        82: { desc: 'Temporal', icon: '⛈️' },
+        95: { desc: 'Trovoada', icon: '⛈️' },
+        96: { desc: 'Tempestade', icon: '⛈️' },
+        99: { desc: 'Tempestade', icon: '⛈️' }
+      };
+      return map[code] || { desc: 'Clima Atual', icon: '🌡️' };
+    }
+
+    // 3. Busca o clima real de Madrid (Lat: 40.4168, Lon: -3.7038)
+    async function fetchMadridWeather() {
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038&current=temperature_2m,is_day,weather_code&timezone=Europe%2FMadrid';
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const temp = Math.round(data.current.temperature_2m);
+        const code = data.current.weather_code;
+        const isDay = data.current.is_day === 1;
+
+        const info = getWeatherInfo(code, isDay);
+
+        document.getElementById('temp').textContent = `${temp}°C`;
+        document.getElementById('weather-icon').textContent = info.icon;
+        document.getElementById('weather-desc').textContent = info.desc;
+      } catch (error) {
+        console.error('Erro ao carregar clima:', error);
+        document.getElementById('weather-desc').textContent = 'OFFLINE';
+      }
+    }
+
+    // Inicia relógio a cada 1s e clima a cada 10 minutos
+    updateMadridTime();
+    setInterval(updateMadridTime, 1000);
+
+    fetchMadridWeather();
+    setInterval(fetchMadridWeather, 600000);
+  </script>
+</body>
+</html>
