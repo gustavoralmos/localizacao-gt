@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Widget Madrid - Live Kick</title>
+  <title>Widget Chiclana de la Frontera - Live Kick</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
       width: 390px;
       height: 118px;
       padding: 3px;
-      background: rgba(83, 252, 24, 0.15);
+      background: rgba(255, 30, 60, 0.15);
       clip-path: polygon(
         18px 0%, 
         calc(100% - 18px) 0%, 
@@ -41,7 +41,7 @@
         0% calc(100% - 18px), 
         0% 18px
       );
-      filter: drop-shadow(0 0 12px rgba(83, 252, 24, 0.35));
+      filter: drop-shadow(0 0 12px rgba(255, 30, 60, 0.4));
     }
 
     /* Feixe de luz neon girando e cortando as bordas */
@@ -55,14 +55,14 @@
         from 0deg,
         transparent 0deg,
         transparent 55deg,
-        #53FC18 85deg,
+        #FF1E3C 85deg,
         #ffffff 92deg,
-        #53FC18 100deg,
+        #FF1E3C 100deg,
         transparent 130deg,
         transparent 235deg,
-        #53FC18 265deg,
+        #FF1E3C 265deg,
         #ffffff 272deg,
-        #53FC18 280deg,
+        #FF1E3C 280deg,
         transparent 310deg
       );
       animation: spinBorder 3.8s linear infinite;
@@ -74,8 +74,8 @@
     .slice-bar-bottom {
       position: absolute;
       height: 3px;
-      background: #53FC18;
-      box-shadow: 0 0 10px #53FC18, 0 0 20px #53FC18;
+      background: #FF1E3C;
+      box-shadow: 0 0 10px #FF1E3C, 0 0 20px #FF1E3C;
       z-index: 4;
     }
 
@@ -99,7 +99,7 @@
       z-index: 2;
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, rgba(11, 14, 17, 0.94) 0%, rgba(18, 24, 20, 0.92) 100%);
+      background: linear-gradient(135deg, rgba(17, 11, 13, 0.94) 0%, rgba(28, 16, 19, 0.92) 100%);
       clip-path: polygon(
         16px 0%, 
         calc(100% - 16px) 0%, 
@@ -125,8 +125,8 @@
       transform: translateY(-50%);
       width: 4px;
       height: 36px;
-      background: #53FC18;
-      box-shadow: 0 0 8px #53FC18;
+      background: #FF1E3C;
+      box-shadow: 0 0 8px #FF1E3C;
       animation: pulseCut 1.5s infinite alternate;
     }
 
@@ -137,8 +137,8 @@
       transform: translateY(-50%);
       width: 4px;
       height: 36px;
-      background: #53FC18;
-      box-shadow: 0 0 8px #53FC18;
+      background: #FF1E3C;
+      box-shadow: 0 0 8px #FF1E3C;
       animation: pulseCut 1.5s infinite alternate-reverse;
     }
 
@@ -157,16 +157,16 @@
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #53FC18;
+      color: #FF1E3C;
       margin-bottom: 2px;
     }
 
     .live-dot {
       width: 7px;
       height: 7px;
-      background-color: #53FC18;
+      background-color: #FF1E3C;
       border-radius: 50%;
-      box-shadow: 0 0 8px #53FC18;
+      box-shadow: 0 0 8px #FF1E3C;
       animation: blink 1.2s infinite;
     }
 
@@ -182,7 +182,7 @@
 
     .clock span.seconds {
       font-size: 18px;
-      color: #53FC18;
+      color: #FF1E3C;
       margin-left: 2px;
     }
 
@@ -198,7 +198,7 @@
     .divider {
       width: 2px;
       height: 64px;
-      background: linear-gradient(to bottom, transparent, rgba(83, 252, 24, 0.6), transparent);
+      background: linear-gradient(to bottom, transparent, rgba(255, 30, 60, 0.6), transparent);
       transform: rotate(14deg);
       margin: 0 10px;
     }
@@ -287,11 +287,11 @@
       <div class="hud-cut-left"></div>
       <div class="hud-cut-right"></div>
 
-      <!-- Hora e Data de Madrid -->
+      <!-- Hora e Data de Chiclana de la Frontera -->
       <div class="left-section">
         <div class="city-badge">
           <span class="live-dot"></span>
-          <span>MADRID • ES</span>
+          <span>CHICLANA • ES</span>
         </div>
         <div class="clock" id="clock">
           00:00<span class="seconds">:00</span>
@@ -301,7 +301,7 @@
 
       <div class="divider"></div>
 
-      <!-- Clima de Madrid -->
+      <!-- Clima de Chiclana de la Frontera -->
       <div class="right-section">
         <div class="weather-top">
           <span class="weather-icon" id="weather-icon">⛅</span>
@@ -313,8 +313,8 @@
   </div>
 
   <script>
-    // 1. Atualização do Relógio de Madrid (Fuso Europe/Madrid)
-    function updateMadridTime() {
+    // 1. Atualização do Relógio (Fuso Europe/Madrid - mesmo da Espanha peninsular)
+    function updateChiclanaTime() {
       const now = new Date();
 
       const timeFormatter = new Intl.DateTimeFormat('pt-BR', {
@@ -371,10 +371,10 @@
       return map[code] || { desc: 'Clima Atual', icon: '🌡️' };
     }
 
-    // 3. Busca o clima real de Madrid (Lat: 40.4168, Lon: -3.7038)
-    async function fetchMadridWeather() {
+    // 3. Busca o clima real de Chiclana de la Frontera (Lat: 36.4192, Lon: -6.1463)
+    async function fetchChiclanaWeather() {
       try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038&current=temperature_2m,is_day,weather_code&timezone=Europe%2FMadrid';
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=36.4192&longitude=-6.1463&current=temperature_2m,is_day,weather_code&timezone=Europe%2FMadrid';
         const response = await fetch(url);
         const data = await response.json();
 
@@ -394,11 +394,11 @@
     }
 
     // Inicia relógio a cada 1s e clima a cada 10 minutos
-    updateMadridTime();
-    setInterval(updateMadridTime, 1000);
+    updateChiclanaTime();
+    setInterval(updateChiclanaTime, 1000);
 
-    fetchMadridWeather();
-    setInterval(fetchMadridWeather, 600000);
+    fetchChiclanaWeather();
+    setInterval(fetchChiclanaWeather, 600000);
   </script>
 </body>
 </html>
