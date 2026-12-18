@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Widget Chiclana de la Frontera - Live Kick</title>
+  <title>Widget Lisboa - Live Kick</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
       width: 390px;
       height: 118px;
       padding: 3px;
-      background: rgba(255, 30, 60, 0.15);
+      background: rgba(0, 180, 255, 0.15);
       clip-path: polygon(
         18px 0%, 
         calc(100% - 18px) 0%, 
@@ -41,7 +41,7 @@
         0% calc(100% - 18px), 
         0% 18px
       );
-      filter: drop-shadow(0 0 12px rgba(255, 30, 60, 0.4));
+      filter: drop-shadow(0 0 12px rgba(0, 180, 255, 0.4));
     }
 
     /* Feixe de luz neon girando e cortando as bordas */
@@ -55,14 +55,14 @@
         from 0deg,
         transparent 0deg,
         transparent 55deg,
-        #FF1E3C 85deg,
+        #00B4FF 85deg,
         #ffffff 92deg,
-        #FF1E3C 100deg,
+        #00B4FF 100deg,
         transparent 130deg,
         transparent 235deg,
-        #FF1E3C 265deg,
+        #00B4FF 265deg,
         #ffffff 272deg,
-        #FF1E3C 280deg,
+        #00B4FF 280deg,
         transparent 310deg
       );
       animation: spinBorder 3.8s linear infinite;
@@ -74,8 +74,8 @@
     .slice-bar-bottom {
       position: absolute;
       height: 3px;
-      background: #FF1E3C;
-      box-shadow: 0 0 10px #FF1E3C, 0 0 20px #FF1E3C;
+      background: #00B4FF;
+      box-shadow: 0 0 10px #00B4FF, 0 0 20px #00B4FF;
       z-index: 4;
     }
 
@@ -99,7 +99,7 @@
       z-index: 2;
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, rgba(17, 11, 13, 0.94) 0%, rgba(28, 16, 19, 0.92) 100%);
+      background: linear-gradient(135deg, rgba(8, 13, 22, 0.94) 0%, rgba(12, 22, 36, 0.92) 100%);
       clip-path: polygon(
         16px 0%, 
         calc(100% - 16px) 0%, 
@@ -125,8 +125,8 @@
       transform: translateY(-50%);
       width: 4px;
       height: 36px;
-      background: #FF1E3C;
-      box-shadow: 0 0 8px #FF1E3C;
+      background: #00B4FF;
+      box-shadow: 0 0 8px #00B4FF;
       animation: pulseCut 1.5s infinite alternate;
     }
 
@@ -137,8 +137,8 @@
       transform: translateY(-50%);
       width: 4px;
       height: 36px;
-      background: #FF1E3C;
-      box-shadow: 0 0 8px #FF1E3C;
+      background: #00B4FF;
+      box-shadow: 0 0 8px #00B4FF;
       animation: pulseCut 1.5s infinite alternate-reverse;
     }
 
@@ -157,16 +157,16 @@
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #FF1E3C;
+      color: #00B4FF;
       margin-bottom: 2px;
     }
 
     .live-dot {
       width: 7px;
       height: 7px;
-      background-color: #FF1E3C;
+      background-color: #00B4FF;
       border-radius: 50%;
-      box-shadow: 0 0 8px #FF1E3C;
+      box-shadow: 0 0 8px #00B4FF;
       animation: blink 1.2s infinite;
     }
 
@@ -182,7 +182,7 @@
 
     .clock span.seconds {
       font-size: 18px;
-      color: #FF1E3C;
+      color: #00B4FF;
       margin-left: 2px;
     }
 
@@ -198,7 +198,7 @@
     .divider {
       width: 2px;
       height: 64px;
-      background: linear-gradient(to bottom, transparent, rgba(255, 30, 60, 0.6), transparent);
+      background: linear-gradient(to bottom, transparent, rgba(0, 180, 255, 0.6), transparent);
       transform: rotate(14deg);
       margin: 0 10px;
     }
@@ -256,149 +256,4 @@
 
     @keyframes sliceMoveBottom {
       0% { right: 20px; width: 55px; opacity: 0.6; }
-      50% { width: 120px; opacity: 1; }
-      100% { right: calc(100% - 85px); width: 55px; opacity: 0.6; }
-    }
-
-    @keyframes pulseCut {
-      0% { height: 18px; opacity: 0.5; }
-      100% { height: 48px; opacity: 1; }
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.8); }
-    }
-
-    @keyframes floatIcon {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="widget-wrapper">
-    <div class="border-runner"></div>
-    <div class="slice-bar-top"></div>
-    <div class="slice-bar-bottom"></div>
-
-    <div class="widget-inner">
-      <div class="hud-cut-left"></div>
-      <div class="hud-cut-right"></div>
-
-      <!-- Hora e Data de Chiclana de la Frontera -->
-      <div class="left-section">
-        <div class="city-badge">
-          <span class="live-dot"></span>
-          <span>CHICLANA • ES</span>
-        </div>
-        <div class="clock" id="clock">
-          00:00<span class="seconds">:00</span>
-        </div>
-        <div class="date-text" id="date">CARREGANDO...</div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- Clima de Chiclana de la Frontera -->
-      <div class="right-section">
-        <div class="weather-top">
-          <span class="weather-icon" id="weather-icon">⛅</span>
-          <span class="temp" id="temp">--°C</span>
-        </div>
-        <div class="weather-desc" id="weather-desc">BUSCANDO...</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // 1. Atualização do Relógio (Fuso Europe/Madrid - mesmo da Espanha peninsular)
-    function updateChiclanaTime() {
-      const now = new Date();
-
-      const timeFormatter = new Intl.DateTimeFormat('pt-BR', {
-        timeZone: 'Europe/Madrid',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      });
-
-      const parts = timeFormatter.formatToParts(now);
-      const hour = parts.find(p => p.type === 'hour').value;
-      const minute = parts.find(p => p.type === 'minute').value;
-      const second = parts.find(p => p.type === 'second').value;
-
-      document.getElementById('clock').innerHTML = `${hour}:${minute}<span class="seconds">:${second}</span>`;
-
-      const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
-        timeZone: 'Europe/Madrid',
-        weekday: 'short',
-        day: '2-digit',
-        month: 'short'
-      });
-
-      const formattedDate = dateFormatter.format(now).replace('.', '');
-      document.getElementById('date').textContent = formattedDate;
-    }
-
-    // 2. Mapeamento dos códigos climáticos da Open-Meteo
-    function getWeatherInfo(code, isDay) {
-      const map = {
-        0:  { desc: 'Céu Limpo', icon: isDay ? '☀️' : '🌙' },
-        1:  { desc: 'Quase Limpo', icon: isDay ? '🌤️' : '🌙' },
-        2:  { desc: 'Parc. Nublado', icon: '⛅' },
-        3:  { desc: 'Nublado', icon: '☁️' },
-        45: { desc: 'Neblina', icon: '🌫️' },
-        48: { desc: 'Nevoeiro', icon: '🌫️' },
-        51: { desc: 'Garoa Leve', icon: '🌦️' },
-        53: { desc: 'Garoa', icon: '🌦️' },
-        55: { desc: 'Garoa Forte', icon: '🌧️' },
-        61: { desc: 'Chuva Leve', icon: '🌦️' },
-        63: { desc: 'Chuva', icon: '🌧️' },
-        65: { desc: 'Chuva Forte', icon: '⛈️' },
-        71: { desc: 'Neve Leve', icon: '🌨️' },
-        73: { desc: 'Neve', icon: '❄️' },
-        75: { desc: 'Neve Forte', icon: '❄️' },
-        80: { desc: 'Pancadas', icon: '🌦️' },
-        81: { desc: 'Chuva Forte', icon: '🌧️' },
-        82: { desc: 'Temporal', icon: '⛈️' },
-        95: { desc: 'Trovoada', icon: '⛈️' },
-        96: { desc: 'Tempestade', icon: '⛈️' },
-        99: { desc: 'Tempestade', icon: '⛈️' }
-      };
-      return map[code] || { desc: 'Clima Atual', icon: '🌡️' };
-    }
-
-    // 3. Busca o clima real de Chiclana de la Frontera (Lat: 36.4192, Lon: -6.1463)
-    async function fetchChiclanaWeather() {
-      try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=36.4192&longitude=-6.1463&current=temperature_2m,is_day,weather_code&timezone=Europe%2FMadrid';
-        const response = await fetch(url);
-        const data = await response.json();
-
-        const temp = Math.round(data.current.temperature_2m);
-        const code = data.current.weather_code;
-        const isDay = data.current.is_day === 1;
-
-        const info = getWeatherInfo(code, isDay);
-
-        document.getElementById('temp').textContent = `${temp}°C`;
-        document.getElementById('weather-icon').textContent = info.icon;
-        document.getElementById('weather-desc').textContent = info.desc;
-      } catch (error) {
-        console.error('Erro ao carregar clima:', error);
-        document.getElementById('weather-desc').textContent = 'OFFLINE';
-      }
-    }
-
-    // Inicia relógio a cada 1s e clima a cada 10 minutos
-    updateChiclanaTime();
-    setInterval(updateChiclanaTime, 1000);
-
-    fetchChiclanaWeather();
-    setInterval(fetchChiclanaWeather, 600000);
-  </script>
-</body>
-</html>
+      50% { width: 120
